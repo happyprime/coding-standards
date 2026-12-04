@@ -2,7 +2,7 @@
  * This file is forked from the stylelint-config-recommended package due to
  * dependency conflicts caused by various @wordpress/* packages.
  *
- * It was last updated to stylelint-config-recommended 18.0.0. Custom rule
+ * It was last updated to stylelint-config-recommended 19.1.0. Custom rule
  * changes have inline documentation.
  */
 'use strict';
@@ -10,6 +10,7 @@
 module.exports = {
 	rules: {
 		'annotation-no-unknown': true,
+		'at-charset-rule-no-invalid': true,
 		'at-rule-descriptor-no-unknown': true,
 		'at-rule-descriptor-value-no-unknown': true,
 		'at-rule-no-deprecated': true,
@@ -63,6 +64,9 @@ module.exports = {
 
 		'property-no-unknown': true,
 		'selector-anb-no-unmatchable': true,
+		'selector-no-deprecated': true,
+		'selector-no-invalid': true,
+		'selector-no-unmatchable': true,
 
 		/**
 		 * These rules don't account for WordPress's mix of `-` and `_` in
@@ -81,5 +85,6 @@ module.exports = {
 		],
 		'string-no-newline': [true, { ignore: ['at-rule-preludes', 'declaration-values'] }],
 		'syntax-string-no-invalid': true,
+		'value-no-invalid': true,
 	},
 };

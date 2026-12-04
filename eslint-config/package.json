@@ -19,8 +19,7 @@
     "node": "^22.22.2 || >=24.15.0",
     "npm": ">=10"
   },
-  "devDependencies": {
-    "eslint": "^9.39.5",
+  "dependencies": {
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-jsdoc": "^65.7.1",
@@ -30,15 +29,21 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0"
   },
+  "devDependencies": {
+    "eslint": "^10.16.0"
+  },
   "peerDependencies": {
-    "eslint": "^9",
-    "eslint-config-prettier": "^10.1.9",
-    "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-jsdoc": "^65.7.1",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
-    "eslint-plugin-prettier": "^5.5.7",
-    "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "globals": "^17.15.0"
+    "eslint": "^9 || ^10"
+  },
+  "overrides": {
+    "eslint-plugin-import": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-react": {
+      "eslint": "$eslint"
+    }
   }
 }
