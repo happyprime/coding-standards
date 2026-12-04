@@ -4,7 +4,7 @@ All notable changes to this project are documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.0-alpha4] - 2026-12-04
 
 ### Composer
 
@@ -19,6 +19,8 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ### `@happyprime/eslint-config`
 
+- Version 2.0.0.
+- Turned off `jsdoc/reject-function-type`: `{Function}` is common in WordPress code.
 - Requires Node `^22.22.2 || >=24.15.0`, the range `eslint-plugin-jsdoc` 64+ requires.
   Node 20 reached end-of-life in April 2026.
 - `eslint-plugin-jsdoc` `^65.7.1`, `eslint-plugin-react-hooks` `^7.1.1`, `globals`
@@ -32,19 +34,20 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ### `@happyprime/stylelint-config`
 
-- Requires Node 22 or later and `stylelint` `^18.2.0` (was `^17`).
-- Synced with `stylelint-config-recommended` 19.1.0. Added `media-type-no-deprecated`,
-  `nesting-selector-no-missing-scoping-root`, `no-invalid-position-declaration`,
-  `property-no-deprecated`, `at-charset-rule-no-invalid`, `selector-no-deprecated`,
-  `selector-no-invalid`, `selector-no-unmatchable` and `value-no-invalid`.
-  `property-no-deprecated` ignores `clip` for WordPress's `.screen-reader-text`.
+- Version 0.1.0. Requires Node 22 or later and `stylelint` `^17`.
+- Synced with `stylelint-config-recommended` 18.0.0. Added `media-type-no-deprecated`,
+  `nesting-selector-no-missing-scoping-root`, `no-invalid-position-declaration` and
+  `property-no-deprecated`. `property-no-deprecated` ignores `clip` for WordPress's
+  `.screen-reader-text`.
 - Added `stylelint` as a dev dependency so the config can be loaded in tests.
+- Stylelint 18 waits on `stylelint-use-logical`, which has no release that accepts it.
 
 ### `@happyprime/postcss-config`
 
-- Requires Node 22 or later and `stylelint` `^18.2.0`. `stylelint` is now a declared peer
-  dependency, since `index.js` loads it.
+- Version 0.1.0. Requires Node 22 or later and `stylelint` `^17`.
+  `stylelint` is now a declared peer dependency, since `index.js` loads it.
 - `postcss-cli` `^12`, `postcss-import` `^17.0.1`, `postcss-preset-env` `^11.6.3`.
+- Stylelint 18 waits on `stylelint-use-logical`, which has no release that accepts it.
 
 ### Other
 

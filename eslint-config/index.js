@@ -11,6 +11,8 @@ const sharedRules = {
 	'no-console': ['warn', { allow: ['error'] }],
 	'no-lonely-if': 'error',
 	'jsdoc/no-undefined-types': 'off',
+	// `{Function}` is common in WordPress code; the rule adds noise without catching bugs.
+	'jsdoc/reject-function-type': 'off',
 	'jsdoc/tag-lines': [
 		'error',
 		'any',

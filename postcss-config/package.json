@@ -1,6 +1,6 @@
 {
   "name": "@happyprime/postcss-config",
-  "version": "0.0.4",
+  "version": "0.1.0",
   "description": "Shared PostCSS config for Happy Prime projects.",
   "main": "index.js",
   "exports": {
@@ -17,12 +17,12 @@
     "postcss-cli": "^12.0.0",
     "postcss-import": "^17.0.1",
     "postcss-preset-env": "^11.6.3",
-    "stylelint": "^18.2.0"
+    "stylelint": "^17.16.0"
   },
   "peerDependencies": {
     "postcss-cli": "^12.0.0",
     "postcss-import": "^17.0.1",
     "postcss-preset-env": "^11.6.3",
-    "stylelint": "^18.2.0"
+    "stylelint": "^17.16.0"
   }
 }

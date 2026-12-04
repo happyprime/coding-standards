@@ -1,6 +1,6 @@
 {
   "name": "@happyprime/stylelint-config",
-  "version": "0.0.6",
+  "version": "0.1.0",
   "description": "Shared stylelint config for Happy Prime projects.",
   "main": "index.js",
   "exports": {
@@ -14,9 +14,9 @@
     "npm": ">=10"
   },
   "peerDependencies": {
-    "stylelint": "^18.2.0"
+    "stylelint": "^17.0.0"
   },
   "devDependencies": {
-    "stylelint": "^18.2.0"
+    "stylelint": "^17.16.0"
   }
 }
