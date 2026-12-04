@@ -4,6 +4,72 @@ All notable changes to this project are documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.0-alpha4] - 2026-12-04
+
+### Composer
+
+- `php-stubs/wordpress-stubs` and `php-stubs/wordpress-tests-stubs` now require `^7.0`.
+  Both have tagged 7.x releases, so the `7.0 as 6.9.4` inline alias is gone. Inline
+  aliases only apply in a root `composer.json`, so the alias never reached consumers
+  anyway, and the exact `7.0` pin kept them off 7.1.
+- Require `szepeviktor/phpstan-wordpress` `^2.0.4`, the first release whose
+  `php-stubs/wordpress-stubs` constraint (`>=6.6.2`) allows 7.x.
+- Removed the `suggest` entry for `dealerdirect/phpcodesniffer-composer-installer`,
+  which is already required.
+
+### `@happyprime/eslint-config`
+
+- Version 2.0.0.
+- Supports ESLint 9 and 10 (`peerDependencies.eslint` is `^9 || ^10`); the package's own
+  tests run on ESLint 10.
+- The plugins and `globals` moved from `peerDependencies` to `dependencies`:
+  `eslint-plugin-import`, `eslint-plugin-jsdoc`, `eslint-plugin-jsx-a11y`,
+  `eslint-plugin-prettier`, `eslint-config-prettier`, `eslint-plugin-react`,
+  `eslint-plugin-react-hooks` and `globals`. Consumers no longer install them.
+  npm prints `overriding peer dependency` warnings for `eslint-plugin-import`,
+  `eslint-plugin-jsx-a11y` and `eslint-plugin-react`, whose declared ranges stop at
+  ESLint 9. Gutenberg runs the same plugins on ESLint 10.
+- Turned off `jsdoc/reject-function-type`: `{Function}` is common in WordPress code.
+- Requires Node `^22.22.2 || >=24.15.0`, the range `eslint-plugin-jsdoc` 64+ requires.
+  Node 20 reached end-of-life in April 2026.
+- `eslint-plugin-jsdoc` `^65.7.1`, `eslint-plugin-react-hooks` `^7.1.1`, `globals`
+  `^17.15.0`, `eslint-config-prettier` `^10.1.9`, `eslint-plugin-prettier` `^5.5.7`.
+- The `peerDependencies` had drifted behind the tested `devDependencies` (for example
+  `eslint-plugin-react-hooks` `^5` against `^7`). Moving the plugins to `dependencies`
+  removes that drift.
+- Removed the `build`, `start` and `lint:package` scripts, which called tools that were
+  never installed.
+
+### `@happyprime/stylelint-config`
+
+- Version 0.1.0. Requires Node 22 or later and `stylelint` `^18.2.0`.
+- Synced with `stylelint-config-recommended` 19.1.0. Added `media-type-no-deprecated`,
+  `nesting-selector-no-missing-scoping-root`, `no-invalid-position-declaration`,
+  `property-no-deprecated`, `at-charset-rule-no-invalid`, `selector-no-deprecated`,
+  `selector-no-invalid`, `selector-no-unmatchable` and `value-no-invalid`.
+  `property-no-deprecated` ignores `clip` for WordPress's `.screen-reader-text`.
+- Added `stylelint` as a dev dependency so the config can be loaded in tests.
+- `stylelint-use-logical` 3.0.0 declares `stylelint > 18`, which excludes 18.x.
+  Consumers that use it should switch to `stylelint-plugin-logical-css`.
+
+### `@happyprime/postcss-config`
+
+- Version 0.1.0. Requires Node 22 or later and `stylelint` `^18.2.0`.
+  `stylelint` is now a declared peer dependency, since `index.js` loads it.
+- `postcss-cli` `^12`, `postcss-import` `^17.0.1`, `postcss-preset-env` `^11.6.3`.
+
+### Other
+
+- `common-configs/`: replaced `.eslintrc.js`, which ESLint 9 no longer reads, with a
+  flat `eslint.config.mjs`.
+
+## [1.0.0-alpha3] - 2026-08-19
+
+### Changed
+
+- `php-stubs/wp-cli-stubs` now requires `dev-master`. Its latest tag (2.12.0) caps
+  `php-stubs/wordpress-stubs` at `^6.0`, which conflicts with the 7.0 stubs.
+
 ## [1.0.0-alpha2] - 2026-08-19
 
 ### Changed
@@ -59,4 +125,7 @@ First tagged release. Prior consumers tracked `dev-trunk`.
   an `<exclude>` for a sniff that no longer exists is ignored, so the rule silently
   comes back on.
 
+[Unreleased]: https://github.com/happyprime/coding-standards/compare/1.0.0-alpha3...HEAD
+[1.0.0-alpha3]: https://github.com/happyprime/coding-standards/releases/tag/1.0.0-alpha3
+[1.0.0-alpha2]: https://github.com/happyprime/coding-standards/releases/tag/1.0.0-alpha2
 [1.0.0-alpha1]: https://github.com/happyprime/coding-standards/releases/tag/1.0.0-alpha1
