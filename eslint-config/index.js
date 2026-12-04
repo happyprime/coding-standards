@@ -23,6 +23,12 @@ const sharedRules = {
 };
 
 export default [
+	// ESLint 10 loads the nearest config for each file. Without this, it reaches the
+	// copy of this package that Composer installs under vendor/ and fails to
+	// resolve its plugins.
+	{
+		ignores: ['**/vendor/**'],
+	},
 	jsdocPlugin.configs['flat/recommended'],
 	{
 		plugins: {

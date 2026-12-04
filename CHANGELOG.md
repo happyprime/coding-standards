@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### `@happyprime/eslint-config` 2.0.1
+
+- Ignores `vendor/` everywhere. ESLint 10 loads the nearest config for each file, so `eslint .`
+  reached the copy of this package that Composer installs at
+  `vendor/happyprime/coding-standards/eslint-config/` and failed to resolve its plugins.
+
 ## [1.0.0-alpha4] - 2026-12-04
 
 ### Composer
