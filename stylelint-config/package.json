@@ -14,6 +14,9 @@
     "npm": ">=10"
   },
   "peerDependencies": {
-    "stylelint": "^17.0.0"
+    "stylelint": "^18.2.0"
+  },
+  "devDependencies": {
+    "stylelint": "^18.2.0"
   }
 }
